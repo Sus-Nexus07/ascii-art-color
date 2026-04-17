@@ -151,5 +151,6 @@ Only standard Go packages are used:
 
 ## Authors
 
-- **Obodo Richard** — Developer
-- **Aridegbe Mukaram** — Tester
+- **Obodo Richard** https://acad.learn2earn.ng/git/robodo — Developer
+- **Aridegbe Mukaram** https://acad.learn2earn.ng/git/maridegb — Tester
+- **Morideeya Akinwande** https://acad.learn2earn.ng/git/makinwan — Contributor
