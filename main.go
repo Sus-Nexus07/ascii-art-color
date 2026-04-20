@@ -17,7 +17,7 @@ func main() {
 		fmt.Println("Usage: go run . [OPTION] [STRING]  EX: go run . --color=<color> <substring to be colored> \"something\"")
 		return
 	}
-	
+
 	// Default values — color and substring are empty unless the user provides them
 	color := ""
 	substring := ""
@@ -26,7 +26,12 @@ func main() {
 	// Route to the correct behavior based on how many arguments were passed
 	switch len(args) {
 	case 1:
-		// No color flag — just render the string as it is
+		// If the single argument looks like a flag, it's malformed — missing the input string
+		if strings.HasPrefix(args[0], "--color=") {
+			fmt.Println("Usage: go run . [OPTION] [STRING]  EX: go run . --color=<color> <substring to be colored> \"something\"")
+			return
+		}
+		// No color flag — just render the string as-is
 		input = args[0]
 	case 2:
 		// Expect: --color=<color> "string"
@@ -41,8 +46,8 @@ func main() {
 
 		// Catch empty color value e.g. --color= with nothing after it
 		if color == "" {
-    		fmt.Println("Usage: go run . [OPTION] [STRING]  EX: go run . --color=<color> <substring to be colored> \"something\"")
-    		return
+			fmt.Println("Usage: go run . [OPTION] [STRING]  EX: go run . --color=<color> <substring to be colored> \"something\"")
+			return
 		}
 	case 3:
 		// Expect: --color=<color> <substring> "string"
@@ -58,8 +63,8 @@ func main() {
 
 		// Catch empty color value e.g. --color= with nothing after it
 		if color == "" {
-    		fmt.Println("Usage: go run . [OPTION] [STRING]  EX: go run . --color=<color> <substring to be colored> \"something\"")
-    		return
+			fmt.Println("Usage: go run . [OPTION] [STRING]  EX: go run . --color=<color> <substring to be colored> \"something\"")
+			return
 		}
 	}
 	// Exit silently if input is an empty string
