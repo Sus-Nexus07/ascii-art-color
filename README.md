@@ -1,3 +1,4 @@
+
 # ASCII-Art-Color
 
 A command-line program written in Go that renders text as ASCII art and applies terminal colors to the output using ANSI escape codes.
