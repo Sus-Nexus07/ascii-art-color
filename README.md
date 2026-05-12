@@ -7,6 +7,7 @@ A command-line program written in Go that renders text as ASCII art and applies 
 The program reads a banner file containing ASCII art templates for each printable character (ASCII 32–126). It maps each character to its 8-line ASCII representation and renders the input string by printing each character's art side by side, line by line. When a color flag is provided, it wraps the target characters in ANSI escape codes that the terminal interprets as color.
 
 ## Project Structure
+```
 ascii-art-color/
 ├── go.mod
 ├── main.go              ← entry point, argument parsing, render routing
@@ -18,6 +19,7 @@ ascii-art-color/
 ├── ascii.go         ← ReadBanner, Render, RenderWithColor
 ├── color.go         ← color map, ANSI codes, RGB parser
 └── ascii_test.go    ← unit tests
+```
 
 ## Usage
 
@@ -71,6 +73,7 @@ $ go run . --color=blue "Hello\nWorld"
 ## Color Notations Supported
 
 ### Named ANSI Colors
+```
 | Color | Usage |
 |---|---|
 | black | `--color=black` |
@@ -81,8 +84,10 @@ $ go run . --color=blue "Hello\nWorld"
 | magenta | `--color=magenta` |
 | cyan | `--color=cyan` |
 | white | `--color=white` |
+```
 
 ### Extended 256-Color Palette
+```
 | Color | Usage |
 |---|---|
 | orange | `--color=orange` |
@@ -95,7 +100,7 @@ $ go run . --color=blue "Hello\nWorld"
 | navy | `--color=navy` |
 | teal | `--color=teal` |
 | maroon | `--color=maroon` |
-
+```
 ### 24-bit RGB Notation
 Any RGB value can be passed directly:
 ```bash
@@ -107,7 +112,7 @@ $ go run . "--color=rgb(128,0,128)" "Hello"   # purple
 ```
 
 ## Edge Cases Handled
-
+```bash
 | Situation | Behavior |
 |---|---|
 | No arguments | prints usage message |
@@ -121,7 +126,7 @@ $ go run . "--color=rgb(128,0,128)" "Hello"   # purple
 | Real newline in input | prints error message |
 | Substring not found in string | renders plainly without color |
 | Corrupted banner file | prints error message |
-
+```
 ## Running Tests
 
 From the project root:
